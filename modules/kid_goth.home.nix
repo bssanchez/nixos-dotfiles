@@ -86,6 +86,8 @@ in {
   };
 
   home.packages = with pkgs; [
+    awscli2
+
     bottom
     bluetui
     brave
