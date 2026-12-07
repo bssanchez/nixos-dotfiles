@@ -102,6 +102,7 @@ in {
     eza
 
     file-roller
+    jq
 
     gazelle.packages.${pkgs.stdenv.hostPlatform.system}.default
     gcc
@@ -126,6 +127,7 @@ in {
     libsForQt5.qt5ct
     libsForQt5.qtstyleplugin-kvantum
     libsForQt5.qtwayland
+    libxml2
 
     neovim
     nixfmt
