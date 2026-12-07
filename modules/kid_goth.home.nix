@@ -40,6 +40,7 @@ in {
   home.sessionPath = [
     "$HOME/.local/bin"
     "$HOME/.local/share/nvim/mason/bin"
+    "$HOME/.cerberus/bin"
   ];
     
   # Configs
