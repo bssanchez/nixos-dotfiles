@@ -10,7 +10,8 @@
     ./fonts.nix
     ./services.nix
     ./docker.nix
-    ./vpn.nix
+    ./globalprotect.nix
+    ./forticlient.nix
   ];
 
   environment.systemPackages = with pkgs; [
