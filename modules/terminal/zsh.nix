@@ -37,6 +37,9 @@
     };
 
     initContent = ''
+    # Secretos fuera del repo/store (tokens de GitLab, Platform.sh, etc.)
+    [[ -r ~/.securerc ]] && source ~/.securerc
+
     # Versión de node en el prompt, solo en proyectos; nunca ejecuta node.
     # nixpkgs -> lee la versión de la ruta del store; con nvm -> de $NVM_BIN; si no, del .nvmrc.
     node_prompt_info() {
