@@ -21,21 +21,19 @@
     nixosConfigurations.enma-ai = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
       modules = [
-        ./hosts/enma-ai/configuration.nix
+        ./hosts/enma-ai
         home-manager.nixosModules.home-manager
         {
           home-manager = {
             useGlobalPkgs = true;
             useUserPackages = true;
-            extraSpecialArgs = { inherit gazelle; };
-            users.kid_goth = {
-              imports = [
-                ./modules/kid_goth.home.nix
-                catppuccin.homeModules.catppuccin
-                gazelle.homeModules.gazelle
-              ];
-            };
             backupFileExtension = "backup";
+            extraSpecialArgs = { inherit gazelle; };
+            users.kid_goth.imports = [
+              ./home
+              catppuccin.homeModules.catppuccin
+              gazelle.homeModules.gazelle
+            ];
           };
         }
       ];

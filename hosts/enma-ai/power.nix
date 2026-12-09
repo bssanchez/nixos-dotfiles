@@ -1,14 +1,6 @@
-{
-  config,
-  lib,
-  pkgs,
-  ...
-}:
+{ pkgs, ... }:
 
 {
-  # ------------------------------------------------------------------------- #
-  # Backlight control
-
   environment.systemPackages = with pkgs; [
     brightnessctl
     powertop
@@ -18,15 +10,11 @@
   # Grants the `video` group write access to /sys/class/backlight/*
   services.udev.packages = [ pkgs.brightnessctl ];
 
-  # ------------------------------------------------------------------------- #
-  # Power management
-
   services.upower.enable = true;
+  powerManagement.enable = true;
 
   # TLP and power-profiles-daemon fight over the same knobs
   services.power-profiles-daemon.enable = false;
-
-  powerManagement.enable = true;
 
   services.tlp = {
     enable = true;

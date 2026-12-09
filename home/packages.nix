@@ -1,0 +1,59 @@
+{ pkgs, gazelle, ... }:
+
+let
+  nix-search = pkgs.writeShellApplication {
+    name = "nix-search";
+    runtimeInputs = with pkgs; [
+      fzf
+      nix-search-tv
+    ];
+    text = builtins.readFile "${pkgs.nix-search-tv.src}/nixpkgs.sh";
+  };
+in
+{
+  programs.gazelle = {
+    enable = true;
+    settings.theme = "user-theme";
+  };
+
+  home.packages = with pkgs; [
+    # Apps
+    brave
+    file-roller
+    nomacs
+    onlyoffice-desktopeditors
+    pcmanfm
+    rustdesk
+    slack
+    transmission_4-qt
+    vlc
+    vscode-fhs
+
+    # CLI
+    awscli2
+    bottom
+    duf
+    eza
+    gazelle.packages.${pkgs.stdenv.hostPlatform.system}.default
+    jq
+    lazygit
+    nix-search
+    rar
+    ripgrep
+    tmux
+    unzip
+    yt-dlp
+    zip
+
+    # Dev
+    claude-code
+    gcc
+    gnumake
+    libxml2
+    neovim
+    nixfmt
+    nodejs
+    python3
+    tree-sitter
+  ];
+}

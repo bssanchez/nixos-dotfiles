@@ -1,11 +1,9 @@
-{ config, pkgs, ... }:
+{ pkgs, ... }:
 
 let
-  custom-sddm-astronaut = pkgs.sddm-astronaut.override {
-    embeddedTheme = "pixel_sakura";
-  };
-
-in {
+  sddm-theme = pkgs.sddm-astronaut.override { embeddedTheme = "pixel_sakura"; };
+in
+{
   # hyprland.desktop (start-hyprland), no hyprland-uwsm.desktop: el paquete trae ambos
   # y sin esto sddm preselecciona el uwsm por orden alfabético.
   services.displayManager.defaultSession = "hyprland";
@@ -19,20 +17,16 @@ in {
     autoNumlock = true;
     enableHidpi = true;
     theme = "sddm-astronaut-theme";
-    settings = {
-      Theme = {
-        Current = "sddm-astronaut-theme";
-        CursorTheme = "Ayru";
-        CursorSize = 24;
-      };
+    settings.Theme = {
+      Current = "sddm-astronaut-theme";
+      CursorTheme = "Ayru";
+      CursorSize = 24;
     };
-    extraPackages = with pkgs; [
-      custom-sddm-astronaut
-    ];
+    extraPackages = [ sddm-theme ];
   };
 
-  environment.systemPackages = with pkgs; [
-    custom-sddm-astronaut
-    kdePackages.qtmultimedia
+  environment.systemPackages = [
+    sddm-theme
+    pkgs.kdePackages.qtmultimedia
   ];
 }
