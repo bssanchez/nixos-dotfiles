@@ -48,6 +48,8 @@
       WIFI_PWR_ON_BAT = "on";
 
       USB_AUTOSUSPEND = 1;
+      # The Realtek BT radio drops BLE links (mouse) when autosuspended.
+      USB_EXCLUDE_BTUSB = 1;
 
       DISK_APM_LEVEL_ON_AC = "254 254";
       DISK_APM_LEVEL_ON_BAT = "128 128";

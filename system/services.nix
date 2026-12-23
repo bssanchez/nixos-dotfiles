@@ -16,7 +16,12 @@
   hardware.bluetooth = {
     enable = true;
     powerOnBoot = true;
+    settings.General.FastConnectable = true;
   };
+
+  boot.extraModprobeConfig = ''
+    options btusb enable_autosuspend=0
+  '';
 
   services.libinput.enable = true;
   services.printing.enable = true;
