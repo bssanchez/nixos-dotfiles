@@ -18,8 +18,9 @@
 - **NixOS Flake** — Single `nixos-rebuild switch` deploys the entire OS, user env, and dotfiles. Reproducible. Immutable. Declarative.
 - **Hyprland** — Tiling Wayland compositor configured in **Lua** with modular includes, per-monitor workspaces (hyprsplit), app freezer (SIGSTOP/SIGCONT), and dynamic layout toggling (dwindle ↔ scrolling).
 - **Quickshell panel** — A fully custom shell written in **QML**, replacing Waybar. By default it's a **dynamic island** attached to the top edge: workspaces plus a status drop at rest, it morphs for "moments" (now playing with mini cava bars, volume/brightness OSD, incoming notifications, low battery) and expands into a dashboard where every module (WiFi/Bluetooth, per-core CPU, memory top-procs, disk pie charts, Colombian holiday calendar, notifications, media controls, system tray menus) opens as a page inside the island. The classic full-width bar is still available (`SUPER + SHIFT + B`).
-- **Catppuccin Everything** — Every pixel of this system is bathed in Catppuccin Mocha (dark) or Latte (light). GTK, Qt/Kvantum, Kitty, Neovim, Rofi, Wlogout, Mako, Tmux, Hyprlock, and the Quickshell panel all consume the same color palette from a single source of truth.
-- **Dynamic theme switching** — One command (`theme-switcher.sh`) flips between dark and light across **all** running applications simultaneously, via IPC, file sources, and live config reloads. Even hyprlock and the lockscreen colors update.
+- **Catppuccin Everything** — Every pixel of this system is bathed in Catppuccin Mocha (dark) or Latte (light). GTK, Qt/Kvantum, Kitty, Neovim, Rofi, Wlogout, Mako, Tmux, and the Quickshell panel all consume the same color palette from a single source of truth.
+- **Dynamic theme switching** — One command (`theme-switcher.sh`) flips between dark and light across **all** running applications simultaneously, via IPC, file sources, and live config reloads.
+- **Jigoku Shoujo lockscreen** — Hyprlock over Enma Ai in the dark: vertical 地獄少女 title, a red thread down to the clock, 依頼人 username, a countdown to midnight (when 地獄通信 opens), battery, and いっぺん、死んでみる？ on a wrong password.
 - **ZSH + powerline prompt** — Custom `enma-ai` theme with 閻魔 あい herself in the prompt, showing git status, virtualenv, and Node version. Oh-my-zsh, zoxide, fzf, syntax highlighting, autosuggestions.
 - **Neovim** — Lazy.nvim, Catppuccin (frappe dark / latte), Treesitter (22 parsers), Mason LSP (12 servers), blink.cmp, Telescope, Copilot, conform autoformat, alpha dashboard.
 - **Hyprsplit workspaces** — Each monitor has its own independent set of workspaces 1–10. No jumping across monitors when switching workspaces. Rogue window recovery on monitor disconnect.
@@ -112,7 +113,6 @@ This single script propagates the theme change to:
 | Qt/Kvantum | Kvantum Manager CLI |
 | Kitty    | `kitty @ set-colors` |
 | Quickshell | File watch + QML signal |
-| Hyprlock | Dynamic `source =` in config |
 | Wlogout  | CSS file swap |
 | Rofi     | Config file swap |
 | Tmux     | TPM catppuccin set theme |

@@ -1,5 +1,4 @@
-{ pkgs, ... }: {
-
+{
   programs.zsh = {
     enable = true;
     enableCompletion = true;
@@ -7,7 +6,7 @@
     syntaxHighlighting.enable = true;
 
     shellAliases = {
-      docker_clean_images = "docker rmi '$(docker images a --filter=dangling=tru -q)'";
+      docker_clean_images = "docker rmi $(docker images -a --filter=dangling=true -q)";
       vim = "nvim";
       dotfiles = "nvim ~/.nix-dotfiles";
 
@@ -20,7 +19,7 @@
       # subshell + cd: `nixos-rebuild build` deja ./result en el cwd, y nix-diff lo espera en el repo.
       nix-prebuild = "(cd ~/.nix-dotfiles && nixos-rebuild build --flake .#$(hostname))";
       nix-diff = "nix store diff-closures /run/current-system ~/.nix-dotfiles/result";
-      nix-upgrade = "nix flake update --flake ~/.nix-dotfiles && sudo nixos-rebuild switch --flake ~/.nix-dotfiles#$(hostname)";
+      nix-upgrade = "nix-lock && nix-switch";
       navi = "CLAUDE_CONFIG_DIR=~/.claude-navi claude";
       lain = "CLAUDE_CONFIG_DIR=~/.claude-lain claude";
       ls = "ls -F --color=always";
@@ -57,7 +56,7 @@
 
     setopt NO_BEEP
 
-    source ${./assets/enma-ai.zsh-theme}
+    source ${./enma-ai.zsh-theme}
 
     bindkey '\e[1~'   beginning-of-line
     bindkey '\e[H'    beginning-of-line
@@ -80,22 +79,4 @@
       ];
     };
   };
-
-  # cd inteligente: `z <frag>` salta, `zi` interactivo con fzf
-  programs.zoxide = {
-    enable = true;
-    enableZshIntegration = true;
-  };
-
-  # Ctrl-R (historial), Ctrl-T (archivos), Alt-C (cd); usa fd bajo el capó
-  programs.fzf = {
-    enable = true;
-    enableZshIntegration = true;
-    defaultCommand = "fd --type f --hidden --follow --exclude .git";
-    fileWidget.command = "fd --type f --hidden --follow --exclude .git";
-    changeDirWidget.command = "fd --type d --hidden --follow --exclude .git";
-  };
-
-  home.packages = with pkgs; [ fd ];
-
 }
