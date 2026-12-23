@@ -14,7 +14,38 @@ Singleton {
 
     readonly property string title: player?.trackTitle || ""
     readonly property string artist: player?.trackArtist || ""
-    readonly property string artUrl: player?.trackArtUrl || ""
+    readonly property string remoteArtUrl: player?.trackArtUrl || ""
+    property string artUrl: ""
+
+    // QQuickPixmapReader segfaults inside OpenSSL on https images, so remote art is fetched with curl.
+    readonly property string artCacheDir: (Quickshell.env("XDG_RUNTIME_DIR") || "/tmp") + "/quickshell-art"
+
+    onRemoteArtUrlChanged: syncArt()
+    Component.onCompleted: syncArt()
+
+    function syncArt() {
+        const url = remoteArtUrl;
+        if (!/^https?:\/\//.test(url)) {
+            artUrl = url;
+            return;
+        }
+        artUrl = "";
+        artFetch.url = url;
+        artFetch.target = artCacheDir + "/" + Qt.md5(url);
+        artFetch.exec(["sh", "-c",
+            "mkdir -p \"$(dirname \"$2\")\"; [ -s \"$2\" ] || { curl -sfL --max-time 10 -o \"$2.tmp\" \"$1\" && mv \"$2.tmp\" \"$2\"; }",
+            "sh", url, artFetch.target]);
+    }
+
+    Process {
+        id: artFetch
+        property string url
+        property string target
+        onExited: code => {
+            if (code === 0 && url === root.remoteArtUrl)
+                root.artUrl = "file://" + target;
+        }
+    }
 
     // Barras compactas para la isla; cava solo corre mientras alguien las pide.
     readonly property int barCount: 12
