@@ -18,8 +18,10 @@ in
 
   home.packages = with pkgs; [
     # Apps
-    brave
+    # VA-API encoding on this AMD GPU sends blank frames when screen sharing over WebRTC
+    (brave.override { commandLineArgs = "--disable-accelerated-video-encode"; })
     file-roller
+    firefox
     nomacs
     onlyoffice-desktopeditors
     pcmanfm
