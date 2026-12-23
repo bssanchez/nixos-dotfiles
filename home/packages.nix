@@ -49,6 +49,7 @@ in
 
     # Dev
     claude-code
+    dbeaver-bin
     gcc
     gnumake
     libxml2
